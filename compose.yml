@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  esl-listener:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: esl-listener
+    restart: unless-stopped
+    network_mode: host  # 使用宿主机网络，方便连接本地FreeSWITCH
+    environment:
+      - TZ=Asia/Shanghai
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./logs:/app/logs
+      # 如果需要热更新代码（开发环境）
+      - ./esl_listener.py:/app/esl_listener.py
+    healthcheck:
+      test: ["CMD", "python", "-c", "import ESL; print('OK')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+

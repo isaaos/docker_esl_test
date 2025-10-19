@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Black">
+    <option name="sdkName" value="uv (sip_call)" />
+  </component>
+  <component name="ProjectRootManager" version="2" project-jdk-name="uv (docker_sip_ivr)" project-jdk-type="Python SDK" />
+</project>
